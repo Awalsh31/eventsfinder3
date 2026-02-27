@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- SECTION: Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Family Events Finder</title>
+
+    <!-- SECTION: Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- SECTION: Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="app gradient-mesh grain">
+    <!-- Decorative background shapes -->
+    <div class="floating-shape floating-shape--one" aria-hidden="true"></div>
+    <div class="floating-shape floating-shape--two" aria-hidden="true"></div>
+
+    <!-- SECTION: App Shell -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">★</div>
+          <div>
+            <span class="brand__kicker">for parents & carers</span>
+            <h1 class="brand__title">Local Family Events Finder</h1>
+          </div>
+        </div>
+        <p class="site-header__tagline">
+          Discover kid‑friendly events, classes, and adventures near you — all in
+          one colourful place.
+        </p>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container main__layout">
+        <!-- SECTION: Search & Filters -->
+        <section class="search-panel shadow-soft gradient-border" aria-label="Search events">
+          <div class="search-panel__header">
+            <h2 class="section-title">Find something fun this week</h2>
+            <p class="section-subtitle">
+              Choose your area, add filters, and we’ll show you family‑friendly
+              ideas in seconds.
+            </p>
+          </div>
+
+          <!-- SECTION: Location Selector -->
+          <form class="location-form" id="location-form">
+            <fieldset class="fieldset">
+              <legend class="fieldset__legend">Location</legend>
+
+              <div class="location-inputs">
+                <label class="field field--grow" for="location-text">
+                  <span class="field__label">Postcode or town</span>
+                  <div class="field__control">
+                    <input
+                      id="location-text"
+                      name="locationText"
+                      type="text"
+                      placeholder="e.g. SW1A 1AA or Bristol"
+                    />
+                  </div>
+                </label>
+
+                <label class="field" for="location-area">
+                  <span class="field__label">Quick area</span>
+                  <div class="field__control field__control--select">
+                    <select id="location-area" name="locationArea">
+                      <option value="">Choose area…</option>
+                      <option value="north">Northside</option>
+                      <option value="south">Southside</option>
+                      <option value="east">Eastside</option>
+                      <option value="west">Westside</option>
+                      <option value="central">City centre</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+
+              <div class="location-actions">
+                <button
+                  type="button"
+                  class="btn btn--ghost"
+                  id="btn-use-location"
+                >
+                  <span class="btn__icon" aria-hidden="true">📍</span>
+                  Use my current location
+                </button>
+                <span class="location-status" id="location-status" role="status" aria-live="polite"></span>
+              </div>
+            </fieldset>
+
+            <!-- SECTION: Filters -->
+            <fieldset class="fieldset fieldset--filters">
+              <legend class="fieldset__legend">Filters</legend>
+
+              <div class="filters-grid">
+                <!-- Age filter -->
+                <div class="filter-chip-group" aria-label="Age range">
+                  <span class="filter-chip-group__label">Age range</span>
+                  <div class="chip-row" id="age-filters">
+                    <button type="button" class="chip" data-age="0-2">0–2</button>
+                    <button type="button" class="chip" data-age="3-5">3–5</button>
+                    <button type="button" class="chip" data-age="6-8">6–8</button>
+                    <button type="button" class="chip" data-age="9-12">9–12</button>
+                    <button type="button" class="chip" data-age="13+">Teens</button>
+                  </div>
+                </div>
+
+                <!-- Type filter -->
+                <div class="filter-select">
+                  <label class="field" for="type-filter">
+                    <span class="field__label">Activity type</span>
+                    <div class="field__control field__control--select">
+                      <select id="type-filter" name="type">
+                        <option value="">Any type</option>
+                        <option value="outdoors">Outdoors & parks</option>
+                        <option value="sports">Sports & movement</option>
+                        <option value="arts">Arts & crafts</option>
+                        <option value="learning">Classes & learning</option>
+                        <option value="events">Shows & events</option>
+                      </select>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Price filter -->
+                <div class="filter-select">
+                  <label class="field" for="price-filter">
+                    <span class="field__label">Price</span>
+                    <div class="field__control field__control--select">
+                      <select id="price-filter" name="price">
+                        <option value="">Any price</option>
+                        <option value="free">Free</option>
+                        <option value="under-10">Under £10</option>
+                        <option value="under-25">Under £25</option>
+                        <option value="premium">Premium days out</option>
+                      </select>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Date filter -->
+                <div class="filter-date">
+                  <span class="filter-chip-group__label">Date</span>
+                  <div class="chip-row chip-row--wrap" id="date-quick">
+                    <button type="button" class="chip" data-date="today">
+                      Today
+                    </button>
+                    <button type="button" class="chip" data-date="tomorrow">
+                      Tomorrow
+                    </button>
+                    <button type="button" class="chip" data-date="weekend">
+                      This weekend
+                    </button>
+                  </div>
+                  <label class="field field--inline" for="date-picker">
+                    <span class="field__label">Or pick a date</span>
+                    <div class="field__control">
+                      <input id="date-picker" name="date" type="date" />
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filters-footer">
+                <button type="submit" class="btn btn--primary" id="btn-search">
+                  <span class="btn__icon" aria-hidden="true">🔍</span>
+                  Show events
+                </button>
+                <button type="button" class="btn btn--subtle" id="btn-clear">
+                  Clear filters
+                </button>
+                <p class="results-summary" id="results-summary">
+                  Showing all family‑friendly events near you.
+                </p>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+        <!-- SECTION: Results List -->
+        <section class="results" aria-label="Events list">
+          <header class="results__header">
+            <h2 class="section-title">Events near you</h2>
+            <div class="results__meta">
+              <span class="pill" id="results-count">0 events</span>
+              <span class="pill pill--soft" id="active-filters-pill">No filters applied</span>
+            </div>
+          </header>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-state__icon" aria-hidden="true">🌈</div>
+            <h3 class="empty-state__title">No events match those filters</h3>
+            <p class="empty-state__text">
+              Try removing one or two filters, or pick a different date to see
+              more options.
+            </p>
+            <button type="button" class="btn btn--ghost" id="btn-reset-empty">
+              Reset filters
+            </button>
+          </div>
+
+          <ul class="cards" id="events-list" aria-live="polite"></ul>
+        </section>
+
+        <!-- SECTION: Submit Event & Admin Review -->
+        <section class="submission-panel shadow-soft" aria-label="Submit and review events">
+          <div class="submission-panel__grid">
+            <!-- Parent submission form -->
+            <div class="submission-panel__column">
+              <h2 class="section-title">Share a local event</h2>
+              <p class="section-subtitle">
+                Know a great class, club or one-off event for families? Share the details
+                and we’ll add it once it’s been checked by a moderator.
+              </p>
+              <form id="submit-event-form" class="submit-form">
+                <div class="submit-form__row">
+                  <label class="field field--grow" for="submit-title">
+                    <span class="field__label">Event name</span>
+                    <div class="field__control">
+                      <input id="submit-title" name="title" type="text" required placeholder="e.g. Little Explorers Forest School" />
+                    </div>
+                  </label>
+                </div>
+
+                <div class="submit-form__row submit-form__row--split">
+                  <label class="field" for="submit-area">
+                    <span class="field__label">Area</span>
+                    <div class="field__control field__control--select">
+                      <select id="submit-area" name="area" required>
+                        <option value="">Choose area…</option>
+                        <option value="north">Northside</option>
+                        <option value="south">Southside</option>
+                        <option value="east">Eastside</option>
+                        <option value="west">Westside</option>
+                        <option value="central">City centre</option>
+                      </select>
+                    </div>
+                  </label>
+
+                  <label class="field" for="submit-city">
+                    <span class="field__label">Town / city</span>
+                    <div class="field__control">
+                      <input id="submit-city" name="city" type="text" required placeholder="e.g. Northside" />
+                    </div>
+                  </label>
+
+                  <label class="field" for="submit-postcode">
+                    <span class="field__label">Postcode</span>
+                    <div class="field__control">
+                      <input id="submit-postcode" name="postcode" type="text" required placeholder="e.g. NS1 2AB" />
+                    </div>
+                  </label>
+                </div>
+
+                <div class="submit-form__row submit-form__row--split">
+                  <label class="field" for="submit-min-age">
+                    <span class="field__label">Min age</span>
+                    <div class="field__control">
+                      <input id="submit-min-age" name="minAge" type="number" min="0" max="18" required />
+                    </div>
+                  </label>
+
+                  <label class="field" for="submit-max-age">
+                    <span class="field__label">Max age</span>
+                    <div class="field__control">
+                      <input id="submit-max-age" name="maxAge" type="number" min="0" max="18" required />
+                    </div>
+                  </label>
+
+                  <label class="field" for="submit-type">
+                    <span class="field__label">Activity type</span>
+                    <div class="field__control field__control--select">
+                      <select id="submit-type" name="type" required>
+                        <option value="">Choose type…</option>
+                        <option value="outdoors">Outdoors & parks</option>
+                        <option value="sports">Sports & movement</option>
+                        <option value="arts">Arts & crafts</option>
+                        <option value="learning">Classes & learning</option>
+                        <option value="events">Shows & events</option>
+                      </select>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="submit-form__row submit-form__row--split">
+                  <label class="field" for="submit-date">
+                    <span class="field__label">Date</span>
+                    <div class="field__control">
+                      <input id="submit-date" name="date" type="date" required />
+                    </div>
+                  </label>
+
+                  <label class="field" for="submit-time">
+                    <span class="field__label">Time</span>
+                    <div class="field__control">
+                      <input id="submit-time" name="time" type="text" required placeholder="e.g. 10:00–11:30" />
+                    </div>
+                  </label>
+
+                  <label class="field" for="submit-price-label">
+                    <span class="field__label">Price label</span>
+                    <div class="field__control">
+                      <input id="submit-price-label" name="priceLabel" type="text" required placeholder="e.g. Free / £7 per child" />
+                    </div>
+                  </label>
+                </div>
+
+                <div class="submit-form__row submit-form__row--split">
+                  <label class="field" for="submit-price-band">
+                    <span class="field__label">Price band</span>
+                    <div class="field__control field__control--select">
+                      <select id="submit-price-band" name="priceBand" required>
+                        <option value="">Choose band…</option>
+                        <option value="free">Free</option>
+                        <option value="under-10">Under £10</option>
+                        <option value="under-25">Under £25</option>
+                        <option value="premium">Premium days out</option>
+                      </select>
+                    </div>
+                  </label>
+
+                  <label class="field field--grow" for="submit-distance">
+                    <span class="field__label">Approx. distance (km)</span>
+                    <div class="field__control">
+                      <input id="submit-distance" name="distanceKm" type="number" min="0" step="0.1" placeholder="e.g. 2.5" />
+                    </div>
+                  </label>
+                </div>
+
+                <div class="submit-form__row">
+                  <label class="field" for="submit-description">
+                    <span class="field__label">Short description</span>
+                    <div class="field__control">
+                      <textarea id="submit-description" name="description" rows="3" required placeholder="What can families expect?"></textarea>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="submit-form__actions">
+                  <button type="submit" class="btn btn--primary">
+                    <span class="btn__icon" aria-hidden="true">📤</span>
+                    Submit event for review
+                  </button>
+                  <p class="submit-form__hint" id="submit-status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <!-- Admin review column -->
+            <div class="submission-panel__column submission-panel__column--admin">
+              <div class="admin-header">
+                <div>
+                  <h2 class="section-title">Admin review</h2>
+                  <p class="section-subtitle">
+                    Pending submissions from parents. Approve to publish, or reject to
+                    remove.
+                  </p>
+                </div>
+                <button type="button" class="btn btn--ghost btn--small" id="toggle-admin">
+                  <span class="btn__icon" aria-hidden="true">🔑</span>
+                  Toggle admin tools
+                </button>
+              </div>
+
+              <div id="admin-panel" class="admin-panel" hidden>
+                <p class="admin-panel__hint">
+                  This is a simple, front-end only demo. In a real app, this would be
+                  protected behind a login.
+                </p>
+                <ul id="pending-events-list" class="pending-list" aria-live="polite"></ul>
+                <p id="pending-empty" class="admin-panel__empty" hidden>
+                  No pending submissions right now.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__text">
+          Mock data only — customise this to plug into your own events API or
+          spreadsheet.
+        </p>
+      </div>
+    </footer>
+
+    <!-- SECTION: Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>
